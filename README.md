@@ -1,57 +1,57 @@
 # Web Scraper Python
 
-Este é um web scraper desenvolvido em Python para coletar dados de um catálogo de livros direto do HTML de um site.
+This is a web scraper built in Python to collect book catalog data straight from a site's HTML.
 
-O alvo é o [books.toscrape.com](https://books.toscrape.com), um site público criado especificamente para prática de web scraping — não é um site comercial real, então não há problema de termos de uso envolvido.
+The target is [books.toscrape.com](https://books.toscrape.com), a public site created specifically for web scraping practice — it's not a real commercial site, so there's no terms-of-service concern involved.
 
-## O que o script faz
+## What the script does
 
-1. Acessa a primeira página do catálogo
-2. Para cada livro, extrai:
-   - título
-   - preço
-   - avaliação (1 a 5 estrelas)
-   - disponibilidade em estoque
-   - link do produto
-3. Segue automaticamente para a próxima página (paginação) até acabarem as páginas
-4. Salva tudo em `output/livros.csv`
+1. Accesses the first page of the catalog
+2. For each book, extracts:
+   - title
+   - price
+   - rating (1 to 5 stars)
+   - stock availability
+   - product link
+3. Automatically follows pagination to the next page until there are no more pages
+4. Saves everything to `output/livros.csv`
 
-## Como rodar
+## How to run
 
 ```bash
 pip install -r requirements.txt
 python src/scraper.py
 ```
 
-## Estrutura
+## Structure
 
 ```
 web-scraper-python/
 ├── src/
-│   └── scraper.py       # script principal
-├── output/               # gerado automaticamente ao rodar
+│   └── scraper.py       # main script
+├── output/               # generated automatically when run
 ├── .gitignore
 └── requirements.txt
 ```
 
-## Tecnologias
+## Tech stack
 
-- **requests** — faz as requisições HTTP para baixar as páginas
-- **BeautifulSoup** — faz o parsing do HTML e localiza os dados
+- **requests** — makes the HTTP requests to download the pages
+- **BeautifulSoup** — parses the HTML and locates the data
 
-## Boas práticas de scraping aplicadas
+## Ethical scraping practices applied
 
-- **Delay entre requisições** (`DELAY_SECONDS`) — evita sobrecarregar o servidor, mesmo sendo um site feito para esse fim
-- **User-Agent identificado** — a requisição se identifica, em vez de simular um navegador escondendo a origem
-- **Tratamento de erro de rede** — se uma página falhar, o script avisa e para, em vez de quebrar sem explicação
-- **Resolução de URL relativa a partir da página atual** — o site usa caminhos relativos diferentes dependendo de onde a página está, e o script trata isso corretamente
+- **Delay between requests** (`DELAY_SECONDS`) — avoids overloading the server, even on a site built for this purpose
+- **Identified User-Agent** — the request identifies itself, instead of spoofing a browser to hide its origin
+- **Network error handling** — if a page fails, the script warns and stops, instead of breaking with no explanation
+- **Relative URL resolution based on the current page** — the site uses different relative paths depending on where the page is, and the script handles that correctly
 
-## Sobre usar isso em outro site
+## About using this on another site
 
-Esse scraper foi feito para a estrutura específica do books.toscrape.com. Para apontar para outro site, o HTML é diferente, então os seletores (`article.product_pod`, `.price_color`, etc.) precisariam ser ajustados para a estrutura daquele site — e, mais importante, é essencial checar o `robots.txt` e os termos de uso do site antes de fazer scraping nele.
+This scraper was built for the specific structure of books.toscrape.com. To point it at another site, the HTML is different, so the selectors (`article.product_pod`, `.price_color`, etc.) would need to be adjusted to match that site's structure — and, more importantly, it's essential to check the site's `robots.txt` and terms of service before scraping it.
 
-## Possíveis evoluções
+## Possible improvements
 
-- Salvar também em formato Excel/JSON
-- Adicionar filtro por categoria
-- Rodar em paralelo (várias páginas ao mesmo tempo) para maior velocidade
+- Also save to Excel/JSON format
+- Add a category filter
+- Run in parallel (multiple pages at once) for more speed
